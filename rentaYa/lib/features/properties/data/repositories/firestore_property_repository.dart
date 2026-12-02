@@ -17,14 +17,8 @@ class FirestorePropertyRepository implements PropertyRepository {
 
   @override
   Future<List<Property>> getProperties() async {
-    var snapshot =
+    final snapshot =
         await _propertiesRef.orderBy('createdAt', descending: true).get();
-
-    if (snapshot.docs.isEmpty) {
-      await _seedInitialProperties();
-      snapshot =
-          await _propertiesRef.orderBy('createdAt', descending: true).get();
-    }
 
     return snapshot.docs
         .map((doc) => PropertyModel.fromFirestore(doc))
@@ -58,35 +52,5 @@ class FirestorePropertyRepository implements PropertyRepository {
       title: 'Nueva Propiedad Publicada',
       body: '$title disponible en $location por \$$monthlyRent MXN/mes.',
     );
-  }
-
-  Future<void> _seedInitialProperties() async {
-    await _propertiesRef.add({
-      'title': 'Departamento Centro Histórico',
-      'description':
-          'Departamento moderno totalmente amueblado, excelente ubicación y servicios incluidos.',
-      'monthlyRent': 8500.0,
-      'location': 'Centro, Querétaro',
-      'imageUrl':
-          'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800',
-      'bedrooms': 2,
-      'latitude': 20.5931,
-      'longitude': -100.3928,
-      'createdAt': FieldValue.serverTimestamp(),
-    });
-
-    await _propertiesRef.add({
-      'title': 'Casa Residencial Juriquilla',
-      'description':
-          'Amplia residencia en privada con vigilancia 24/7, jardín y estacionamiento para 2 autos.',
-      'monthlyRent': 14500.0,
-      'location': 'Juriquilla, Querétaro',
-      'imageUrl':
-          'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800',
-      'bedrooms': 3,
-      'latitude': 20.6975,
-      'longitude': -100.4436,
-      'createdAt': FieldValue.serverTimestamp(),
-    });
   }
 }

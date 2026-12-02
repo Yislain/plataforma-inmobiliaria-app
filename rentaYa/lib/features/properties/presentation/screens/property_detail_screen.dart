@@ -85,11 +85,15 @@ class PropertyDetailScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      const Icon(Icons.location_on, size: 18, color: Colors.grey),
+                      const Icon(Icons.location_on,
+                          size: 18, color: Colors.grey),
                       const SizedBox(width: 4),
-                      Text(
-                        property.location,
-                        style: const TextStyle(color: Colors.grey, fontSize: 14),
+                      Expanded(
+                        child: Text(
+                          property.location,
+                          style:
+                              const TextStyle(color: Colors.grey, fontSize: 14),
+                        ),
                       ),
                     ],
                   ),
@@ -99,13 +103,15 @@ class PropertyDetailScreen extends StatelessWidget {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 12),
-                  const Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      // Fix rápido: Se quita la dependencia de property.bedrooms y property.bathrooms
-                      _FeatureChip(icon: Icons.king_bed, label: '2 Habs.'),
-                      _FeatureChip(icon: Icons.bathtub, label: '1 Baño'),
-                      _FeatureChip(icon: Icons.square_foot, label: '90 m²'),
+                      _FeatureChip(
+                          icon: Icons.king_bed,
+                          label: '${property.bedrooms} Habs.'),
+                      const _FeatureChip(icon: Icons.bathtub, label: '1 Baño'),
+                      const _FeatureChip(
+                          icon: Icons.square_foot, label: '90 m²'),
                     ],
                   ),
                   const Divider(height: 32),
@@ -116,9 +122,10 @@ class PropertyDetailScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     property.description,
-                    style: const TextStyle(fontSize: 15, color: Colors.black87, height: 1.4),
+                    style: const TextStyle(
+                        fontSize: 15, color: Colors.black87, height: 1.4),
                   ),
-                  const SizedBox(height: 100),
+                  const SizedBox(height: 140),
                 ],
               ),
             ),
@@ -129,32 +136,55 @@ class PropertyDetailScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: const BoxDecoration(
           color: Colors.white,
-          boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10, offset: Offset(0, -2))],
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black12, blurRadius: 10, offset: Offset(0, -2))
+          ],
         ),
-        child: Row(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: () => _makePhoneCall('+524421234567'),
-                icon: const Icon(Icons.phone),
-                label: const Text('Llamar'),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
+            SizedBox(
+              width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: () => _openWhatsApp('+524421234567', property.title),
-                icon: const Icon(Icons.chat),
-                label: const Text('WhatsApp'),
+                onPressed: () => context.push('/rent-request'),
+                icon: const Icon(Icons.assignment_turned_in),
+                label: const Text('Solicitar Renta'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF25D366),
+                  backgroundColor: const Color(0xFF4569EC),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
               ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => _makePhoneCall('+524421234567'),
+                    icon: const Icon(Icons.phone),
+                    label: const Text('Llamar'),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () =>
+                        _openWhatsApp('+524421234567', property.title),
+                    icon: const Icon(Icons.chat),
+                    label: const Text('WhatsApp'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF25D366),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
